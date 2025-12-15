@@ -1,0 +1,96 @@
+{% extends 'grades/base.html' %}
+
+{% block title %}Ручне введення - Аналізатор оцінок{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="color: #6D4C41; margin-bottom: 30px; font-size: 2em; font-weight: 700; text-align: center;">
+        ✍️ Ручне введення даних
+    </h2>
+    
+    <form method="post" style="max-width: 700px; margin: 0 auto;">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 30px;">
+            <label for="name" 
+                   style="display: block; 
+                          margin-bottom: 10px; 
+                          font-weight: 600; 
+                          color: #5D4037;
+                          font-size: 1.1em;">
+                👤 ПІБ студента:
+            </label>
+            <input type="text" 
+                   name="name" 
+                   id="name" 
+                   required
+                   placeholder="Іванов Іван Іванович"
+                   style="width: 100%; 
+                          padding: 16px; 
+                          border: 2px solid #D7CCC8; 
+                          border-radius: 12px; 
+                          font-size: 1em;
+                          font-family: 'Inter', sans-serif;
+                          transition: all 0.3s ease;"
+                   onfocus="this.style.borderColor='#8D6E63'; this.style.boxShadow='0 0 0 3px rgba(141, 110, 99, 0.1)'"
+                   onblur="this.style.borderColor='#D7CCC8'; this.style.boxShadow='none'">
+        </div>
+        
+        <div style="margin-bottom: 30px;">
+            <label for="grades" 
+                   style="display: block; 
+                          margin-bottom: 10px; 
+                          font-weight: 600; 
+                          color: #5D4037;
+                          font-size: 1.1em;">
+                📝 Оцінки (через кому або пробіл):
+            </label>
+            <input type="text" 
+                   name="grades" 
+                   id="grades" 
+                   required
+                   placeholder="10, 11, 12, 9, 10"
+                   style="width: 100%; 
+                          padding: 16px; 
+                          border: 2px solid #D7CCC8; 
+                          border-radius: 12px; 
+                          font-size: 1em;
+                          font-family: 'Inter', sans-serif;
+                          transition: all 0.3s ease;"
+                   onfocus="this.style.borderColor='#8D6E63'; this.style.boxShadow='0 0 0 3px rgba(141, 110, 99, 0.1)'"
+                   onblur="this.style.borderColor='#D7CCC8'; this.style.boxShadow='none'">
+            <div style="margin-top: 8px; 
+                        font-size: 0.9em; 
+                        color: #8D6E63;">
+                💡 Введіть оцінки розділені комами або пробілами
+            </div>
+        </div>
+        
+        <button type="submit" 
+                style="width: 100%; 
+                       padding: 18px; 
+                       background: linear-gradient(135deg, #8D6E63 0%, #6D4C41 100%); 
+                       color: white; 
+                       border: none; 
+                       border-radius: 12px; 
+                       font-size: 1.2em; 
+                       font-weight: 700; 
+                       cursor: pointer;
+                       box-shadow: 0 4px 15px rgba(109, 76, 65, 0.3);
+                       transition: all 0.3s ease;
+                       font-family: 'Inter', sans-serif;">
+            ✅ Додати студента
+        </button>
+    </form>
+</div>
+
+<div class="card" style="text-align: center; background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%);">
+    <h3 style="color: #F57F17; margin-bottom: 15px; font-size: 1.3em;">
+        💡 Підказка
+    </h3>
+    <p style="color: #F9A825; line-height: 1.6;">
+        Якщо студент з таким іменем вже існує, нові оцінки додадуться до існуючих,<br>
+        і середній бал автоматично перерахується!
+    </p>
+</div>
+{% endblock %}

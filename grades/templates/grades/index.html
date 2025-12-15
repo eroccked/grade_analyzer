@@ -1,0 +1,72 @@
+{% extends 'grades/base.html' %}
+
+{% block title %}Завантаження зображення - Аналізатор оцінок{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="color: #6D4C41; margin-bottom: 30px; font-size: 2em; font-weight: 700;">
+        📸 Завантаження зображення
+    </h2>
+    
+    <div style="background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%); 
+                padding: 25px; 
+                border-radius: 15px; 
+                margin-bottom: 30px;
+                border-left: 4px solid #2196F3;">
+        <h3 style="color: #1565C0; margin-bottom: 15px; font-size: 1.3em;">
+            📝 Інструкція:
+        </h3>
+        <ul style="color: #1976D2; line-height: 1.8; margin-left: 20px;">
+            <li>Зробіть скріншот таблиці з оцінками студентів</li>
+            <li>Таблиця повинна містити ПІБ студентів та їхні оцінки</li>
+            <li>Завантажте зображення через форму нижче</li>
+            <li>Система спробує автоматично розпізнати дані (функція в розробці)</li>
+            <li><strong>Рекомендуємо використовувати "Ручне введення"</strong> для точності</li>
+        </ul>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" 
+          style="background: #FAFAFA; 
+                 padding: 35px; 
+                 border-radius: 15px;
+                 border: 2px dashed #D7CCC8;">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 25px;">
+            <label style="display: block; 
+                          margin-bottom: 12px; 
+                          font-weight: 600; 
+                          color: #5D4037;
+                          font-size: 1.1em;">
+                {{ form.image.label }}
+            </label>
+            {{ form.image }}
+        </div>
+        
+        <button type="submit" 
+                style="width: 100%; 
+                       padding: 18px; 
+                       background: linear-gradient(135deg, #8D6E63 0%, #6D4C41 100%); 
+                       color: white; 
+                       border: none; 
+                       border-radius: 12px; 
+                       font-size: 1.2em; 
+                       font-weight: 700; 
+                       cursor: pointer;
+                       box-shadow: 0 4px 15px rgba(109, 76, 65, 0.3);
+                       transition: all 0.3s ease;
+                       font-family: 'Inter', sans-serif;">
+            🚀 Завантажити та обробити
+        </button>
+    </form>
+</div>
+
+<div class="card" style="text-align: center;">
+    <p style="color: #795548; margin-bottom: 20px; font-size: 1.1em;">
+        Хочете більшої точності? Використовуйте ручне введення!
+    </p>
+    <a href="{% url 'manual_entry' %}" class="btn btn-secondary">
+        ✍️ Перейти до ручного введення
+    </a>
+</div>
+{% endblock %}
